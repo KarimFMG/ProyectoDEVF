@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Página básica</title>
+    <style>
+        :root { --bg: #f8f9fa; --fg: #222; --accent: #0d6efd; }
+        body { font-family: system-ui, Arial, sans-serif; margin: 0; background: var(--bg); color: var(--fg); }
+        header, footer { background: white; padding: 1rem; box-shadow: 0 1px 2px rgba(0,0,0,0.05); }
+        main { padding: 1rem; max-width: 900px; margin: 1rem auto; }
+        nav a { margin-right: .75rem; color: var(--accent); text-decoration: none; }
+        .btn { padding: .45rem .75rem; border: 1px solid #ccc; background: white; cursor: pointer; border-radius: 4px; }
+        .dark { --bg: #121316; --fg: #e6e6e6; background: var(--bg); color: var(--fg); }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Página básica</h1>
+        <nav>
+            <a href="#inicio">Inicio</a>
+            <a href="#contacto">Contacto</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="inicio">
+            <h2>Bienvenido</h2>
+            <p>Esta es una plantilla HTML mínima con estilo y un pequeño script.</p>
+            <button id="toggleTheme" class="btn">Alternar tema</button>
+        </section>
+
+        <section id="contacto" style="margin-top:1rem;">
+            <h3>Contacto</h3>
+            <form id="contactForm">
+                <label>
+                    Nombre<br />
+                    <input type="text" name="nombre" required />
+                </label>
+                <br /><br />
+                <label>
+                    Mensaje<br />
+                    <textarea name="mensaje" rows="4" required></textarea>
+                </label>
+                <br /><br />
+                <button type="submit" class="btn">Enviar</button>
+            </form>
+            <p id="status" style="margin-top:.5rem;"></p>
+        </section>
+    </main>
+
+    <footer>
+        <small>&copy; 2025 ProyectoDEVF</small>
+    </footer>
+
+    <script>
+        // Tema simple
+        const btn = document.getElementById('toggleTheme');
+        btn.addEventListener('click', () => document.documentElement.classList.toggle('dark'));
+
+        // Manejo mínimo del formulario
+        document.getElementById('contactForm').addEventListener('submit', e => {
+            e.preventDefault();
+            const form = e.target;
+            const status = document.getElementById('status');
+            status.textContent = `Gracias, ${form.nombre.value}. Mensaje recibido.`;
+            form.reset();
+        });
+    </script>
+</body>
+</html>
